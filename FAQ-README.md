@@ -1,8 +1,8 @@
 # Frequently Asked Questions
 
-Run `python3 -m http.server 8765 --bind 127.0.0.1` from this repository, then open `http://127.0.0.1:8765/faq.html`. The review copy uses the bundled draft in `assets/faq.json`.
+The website's searchable [FAQ page](https://channellauncher.tv/faq.html) uses a public snapshot of the apps' FAQ. To preview it locally, run `python3 -m http.server 8765 --bind 127.0.0.1` from this repository and open `http://127.0.0.1:8765/faq.html`.
 
-After approval, publish the exact same document as the **default JSON value** of the Firebase client Remote Config parameter `channel_launcher_faq`. Do not use conditional values if the site and apps should match. Use a read-only Remote Config identity with Google Cloud application default credentials, then run:
+The source of truth is the **default JSON value** of `channel_launcher_faq` in the `channel-launcher` app project's Firebase Remote Config. Do not use conditional values if the site and apps should match. To refresh the snapshot manually, use a read-only Remote Config identity with Google Cloud application default credentials, then run:
 
 ```sh
 node scripts/update-faq.mjs channel-launcher

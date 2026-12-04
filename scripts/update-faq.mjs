@@ -4,7 +4,8 @@ import { decodeFAQ } from "../assets/faq.mjs";
 
 const project = process.argv[2];
 if (!project || !/^[a-z0-9-]+$/.test(project)) throw new Error("Supply the Firebase project ID.");
-const token = execFileSync("gcloud", ["auth", "application-default", "print-access-token"], { encoding: "utf8" }).trim();
+const token = process.env.GOOGLE_OAUTH_ACCESS_TOKEN ||
+  execFileSync("gcloud", ["auth", "application-default", "print-access-token"], { encoding: "utf8" }).trim();
 const response = await fetch(`https://firebaseremoteconfig.googleapis.com/v1/projects/${project}/remoteConfig`, {
   headers: { Authorization: `Bearer ${token}` },
   signal: AbortSignal.timeout(15000)
