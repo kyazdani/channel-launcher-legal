@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "site": "channellauncher-tv-website",
+    "public": "public",
+    "headers": [
+      {
+        "source": "**/*.mjs",
+        "headers": [{ "key": "Content-Type", "value": "text/javascript; charset=utf-8" }]
+      }
+    ]
+  }
+}
