@@ -1,15 +1,15 @@
 :root {
-  color-scheme: light;
-  --bg: #001438;
-  --bg-strong: #001a4d;
-  --card: rgba(12, 27, 135, 0.34);
-  --card-solid: #061f59;
+  color-scheme: dark;
+  --bg: #061633;
+  --bg-strong: #102853;
+  --card: #112344;
   --ink: #ffffff;
   --muted: #b8c9e6;
   --line: rgba(255, 255, 255, 0.16);
-  --accent: #e4006d;
+  --accent: #ff81b8;
+  --button-pink: #c80060;
   --accent-dark: #a90052;
-  --blue: #2d71d9;
+  --blue: #a8cbff;
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.30);
   --radius: 28px;
   font-family: ui-rounded, "Avenir Next", Avenir, "SF Pro Rounded", "Helvetica Neue", sans-serif;
@@ -24,9 +24,8 @@ body {
   min-height: 100vh;
   color: var(--ink);
   background:
-    radial-gradient(circle at 18% 12%, rgba(228, 0, 109, 0.28), transparent 25rem),
-    radial-gradient(circle at 85% 0%, rgba(45, 113, 217, 0.30), transparent 31rem),
-    linear-gradient(145deg, #0d4ab8 0%, #06245c 34%, var(--bg) 72%, #000a1a 100%);
+    radial-gradient(ellipse at top left, #192f59, transparent 46rem),
+    linear-gradient(125deg, var(--bg), #030a18);
   font-size: 18px;
   line-height: 1.65;
 }
@@ -39,6 +38,10 @@ a {
 a:hover {
   text-decoration: underline;
 }
+
+.brand-accent { color: #ff458f; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .shell {
   width: min(1120px, calc(100% - 40px));
@@ -95,7 +98,7 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    linear-gradient(135deg, rgba(0, 20, 56, 0.96), rgba(12, 27, 135, 0.84)),
+    linear-gradient(125deg, var(--bg-strong), var(--bg) 65%, #070e20),
     var(--bg-strong);
   box-shadow: var(--shadow);
   color: #ffffff;
@@ -107,7 +110,7 @@ a:hover {
   inset: auto -12% -36% 42%;
   height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 20, 120, 0.36), transparent 68%);
+  background: radial-gradient(circle, rgba(228, 0, 109, 0.12), transparent 68%);
   pointer-events: none;
 }
 
@@ -190,8 +193,8 @@ p {
 
 .button.primary {
   color: #ffffff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  box-shadow: 0 14px 34px rgba(255, 20, 120, 0.28);
+  background: linear-gradient(135deg, var(--button-pink), var(--accent-dark));
+  box-shadow: 0 6px 20px rgba(169, 0, 82, 0.2);
 }
 
 .button.secondary {
@@ -211,7 +214,7 @@ p {
 .panel {
   border: 1px solid var(--line);
   border-radius: 24px;
-  background: linear-gradient(135deg, rgba(12, 27, 135, 0.40), rgba(0, 20, 56, 0.54));
+  background: linear-gradient(125deg, var(--card), #0c1c37);
   backdrop-filter: blur(18px);
   box-shadow: 0 16px 46px rgba(16, 34, 68, 0.08);
 }
@@ -282,6 +285,10 @@ p {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .topbar { gap: 8px; padding: 14px; border-radius: 22px; }
+  .nav-links { flex-wrap: wrap; }
+  .nav-links a { padding: 7px 12px; }
 
   .grid {
     grid-template-columns: 1fr;
